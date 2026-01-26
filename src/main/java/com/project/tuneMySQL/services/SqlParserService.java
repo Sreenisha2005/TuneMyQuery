@@ -40,6 +40,7 @@ public class SqlParserService {
                 );
             }
 
+
             return new ParsedQuery(select);
 
         } catch (Exception e) {

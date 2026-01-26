@@ -14,10 +14,11 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class Controller {
     private final SqlParserService parserService;
-    private final OptimizationEngine engine;
+
 
     @GetMapping("/optimize")
     public ResponseEntity<OptimizationResponse> optimize(@RequestBody OptimizationRequest request){
+
         return ResponseEntity.ok(parserService.queryAnalysis(request.getSql()));
     }
 }
