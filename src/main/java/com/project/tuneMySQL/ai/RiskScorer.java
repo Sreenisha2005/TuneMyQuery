@@ -10,7 +10,6 @@ import java.util.List;
 //done
 @Component
 public class RiskScorer {
-
     public static int getPenalty(RiskLevel severity) {
         return switch (severity) {
             case CRITICAL -> 40;

@@ -1,6 +1,7 @@
 package com.project.tuneMySQL.dtos;
 
 import com.project.tuneMySQL.dtos.metadata.QueryMetadata;
+import com.project.tuneMySQL.models.ParsedQuery;
 import lombok.Builder;
 import lombok.Data;
 
@@ -10,7 +11,8 @@ import java.util.Map;
 @Data
 @Builder
 public class AiInput {
-    private String originalsql;
-    private List<OptimizationSuggestion> detectedissues;
+    private String originalSql;
+    private ParsedQuery parsedQuery;
+    private List<OptimizationSuggestion> detectedIssues;
     private QueryMetadata queryMetadata;
 }

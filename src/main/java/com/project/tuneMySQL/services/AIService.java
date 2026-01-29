@@ -47,8 +47,9 @@ public class AIService {
 //        System.out.println("WHERE CLASS = " + ps.getWhere().getClass().getName());
 
         AiInput input = AiInput.builder()
-                .originalsql(response.getSql())
-                .detectedissues(response.getSuggestions())
+                .originalSql(response.getSql())
+                .parsedQuery(pq)
+                .detectedIssues(response.getSuggestions())
                 .queryMetadata(metadata)
                 .build();
 
