@@ -12,7 +12,6 @@ import java.util.Map;
 @Builder
 public class AiInput {
     private String originalSql;
-    private ParsedQuery parsedQuery;
     private List<OptimizationSuggestion> detectedIssues;
     private QueryMetadata queryMetadata;
 }

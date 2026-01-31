@@ -20,7 +20,6 @@ public class QueryMetadata {
     private List<WhereConditionMeta> whereConditions = new ArrayList<>();
     private List<SubqueryMeta> subqueries = new ArrayList<>();
     private List<FunctionMeta> functions = new ArrayList<>();
-    private List<String> detectedIssues = new ArrayList<>();
 
 //    public void setSelectMeta(SelectMeta selectMeta) {
 //        this.select = selectMeta;
