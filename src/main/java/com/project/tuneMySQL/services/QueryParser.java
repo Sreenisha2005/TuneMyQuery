@@ -10,14 +10,19 @@ import net.sf.jsqlparser.expression.operators.relational.EqualsTo;
 import net.sf.jsqlparser.expression.operators.relational.ExistsExpression;
 import net.sf.jsqlparser.expression.operators.relational.InExpression;
 import net.sf.jsqlparser.expression.operators.relational.LikeExpression;
+import net.sf.jsqlparser.schema.Column;
 import net.sf.jsqlparser.schema.Table;
 import net.sf.jsqlparser.statement.select.*;
 import org.springframework.stereotype.Component;
 
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @Component
 public class QueryParser {
+    private static final Set<String> AGGREGATES =
+            Set.of("COUNT(", "SUM(", "AVG(", "MIN(", "MAX(");
+
     public void extractSelect(PlainSelect ps, QueryMetadata metadata) {
         SelectMeta selectMeta = new SelectMeta();
 
@@ -30,8 +35,17 @@ public class QueryParser {
             } else if (value.endsWith(".*")) {
                 selectMeta.getColumns().add(value);
 
+            }
+            Expression expr = item.getExpression();
+
+            if (expr instanceof Column column) {
+                selectMeta.getColumns().add(column.getFullyQualifiedName());
+
+            } else if (expr instanceof Function function) {
+                selectMeta.getAggregates().add(function.getName());
+
             } else {
-                selectMeta.getColumns().add(value);
+                selectMeta.getExpressions().add(expr.toString());
             }
         }
 

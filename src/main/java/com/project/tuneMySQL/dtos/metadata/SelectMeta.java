@@ -16,4 +16,6 @@ public class SelectMeta {
 
     private boolean selectStar;
     private List<String> columns = new ArrayList<>();
+    private List<String> aggregates = new ArrayList<>();
+    private List<String> expressions = new ArrayList<>();
 }
