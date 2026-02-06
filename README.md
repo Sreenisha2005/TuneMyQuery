@@ -1,4 +1,4 @@
-AI-Assisted SQL Query Optimization Advisor
+TuneMyQuery - AI-Assisted SQL Query Optimization Advisor
 
 Overview
 This project is a backend prototype that analyzes SQL queries using deterministic rules and then leverages an LLM (Gemini) to generate explanations, suggestions, and optional optimized queries.
